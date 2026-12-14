@@ -1,0 +1,19 @@
+name: .NET build and test
+on:
+  push:
+  pull_request:
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore tests/PSMS.Tests/PSMS.Tests.csproj
+      - name: Build
+        run: dotnet build tests/PSMS.Tests/PSMS.Tests.csproj --no-restore --configuration Release
+      - name: Test
+        run: dotnet test tests/PSMS.Tests/PSMS.Tests.csproj --no-build --configuration Release --logger "trx;LogFileName=test-results.trx"
